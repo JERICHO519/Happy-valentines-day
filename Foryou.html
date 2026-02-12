@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Envelope</title>
+    
+    <style>
+        :root {
+            --bg-color: #020617;
+            --env-color: #fb7185;
+            --env-dark: #e11d48;
+            --letter-bg: #fff1f2;
+            --stem-color: #059669;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-color);
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Background Stars */
+        .night {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1e1b4b, #020617);
+            z-index: -2;
+        }
+
+        /* Growing Flower Garden */
+        .flowers-container {
+            position: absolute;
+            bottom: 0;
+            display: flex;
+            align-items: flex-end;
+            z-index: -1;
+        }
+
+        .flower {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 15px;
+            animation: grow 2s ease-out forwards;
+            transform: scaleY(0);
+            transform-origin: bottom;
+        }
+
+        @keyframes grow {
+            to { transform: scaleY(1); }
+        }
+
+        .stem {
+            width: 5px;
+            height: 80px;
+            background: var(--stem-color);
+            border-radius: 2px;
+        }
+
+        .petals {
+            width: 30px;
+            height: 30px;
+            background: #f43f5e;
+            border-radius: 50%;
+            box-shadow: 0 -15px 0 #fb7185, 15px 0 0 #fb7185, 0 15px 0 #fb7185, -15px 0 0 #fb7185;
+        }
+
+        /* Envelope and Letter */
+        .wrapper {
+            position: relative;
+            width: 200px;
+            height: 130px;
+            margin-top: -50px;
+        }
+
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--env-dark);
+            z-index: 3;
+            border-radius: 0 0 5px 5px;
+        }
+
+        /* Creating the front pocket look */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            z-index: 4;
+            border-style: solid;
+            border-width: 0 0 130px 200px;
+            border-color: transparent transparent var(--env-color) transparent;
+        }
+
+        .lid {
+            position: absolute;
+            top: 0;
+            border-style: solid;
+            border-width: 75px 100px 0 100px;
+            border-color: var(--env-color) transparent transparent transparent;
+            transform-origin: top;
+            transition: 0.5s ease;
+            z-index: 5;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 180px;
+            height: 110px;
+            background: white;
+            text-align: center;
+            transition: 0.5s ease;
+            z-index: 2;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .letter p { color: #be123c; font-weight: bold; margin: 0; }
+
+        /* Animation State */
+        .wrapper.open .lid {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .wrapper.open .letter {
+            transform: translateY(-90px);
+            z-index: 6;
+        }
+
+        /* Buttons Style */
+        .buttons { margin-top: 50px; }
+        button {
+            padding: 12px 25px;
+            background: var(--env-dark);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="night"></div>
+
+    <div class="flowers-container">
+        <div class="flower" style="animation-delay: 0.2s;"><div class="petals"></div><div class="stem"></div></div>
+        <div class="flower" style="animation-delay: 0.6s;"><div class="petals" style="background: #e11d48;"></div><div class="stem" style="height: 120px;"></div></div>
+        <div class="flower" style="animation-delay: 0.4s;"><div class="petals"></div><div class="stem"></div></div>
+    </div>
+
+    <div class="wrapper" id="envWrapper">
+        <div class="lid"></div>
+        <div class="letter">
+            <p>Happy Valentine's Day</p>
+            <span style="font-size: 20px;">❤️</span>
+        </div>
+        <div class="envelope"></div>
+    </div>
+
+    <div class="buttons">
+        <button id="mainBtn">Open</button>
+    </div>
+
+    <script>
+        const wrapper = document.getElementById('envWrapper');
+        const btn = document.getElementById('mainBtn');
+
+        btn.addEventListener('click', () => {
+            if (wrapper.classList.contains('open')) {
+                wrapper.classList.remove('open');
+                btn.innerText = 'Open';
+            } else {
+                wrapper.classList.add('open');
+                btn.innerText = 'Close';
+            }
+        });
+    </script>
+</body>
+</html>
